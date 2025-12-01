@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEWatches - ساعات فاخرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === متغيرات الألوان - يمكنك تعديلها بسهولة === */
+        :root {
+            --primary-color: #385b7e;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --text-color: #5c577a;
+            --light-bg: #fefeff;
+            --white: #d8e2c0;
+            --shadow: 0 4px 15px rgba(161, 48, 48, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* === الهيدر والتنقل === */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1a2530);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .quick-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .quick-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .quick-links a:hover {
+            background-color: rgba(153, 85, 216, 0.1);
+        }
+
+        /* === قسم الهيرو === */
+        /* تحسين الهيرو الأساسي */
+.hero {
+    background: linear-gradient(135deg, 
+        rgba(44, 62, 80, 0.9) 0%, 
+        rgba(52, 152, 219, 0.8) 50%, 
+        rgba(44, 62, 80, 0.9) 100%),
+        url('images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    height: 30vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    padding: 0 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* تأثير تحريك خفيف للخلفية */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 30;
+    right: 30;
+    bottom: 30;
+    background: 
+        radial-gradient(circle at 20% 30%, rgb(102, 91, 131) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgb(0, 4, 255) 0%, transparent 50%);
+    animation: floatBackground 15s ease-in-out infinite;
+}
+
+@keyframes floatBackground {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+        .hero-content h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.3s both;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+            opacity: 0.9;
+        }
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(45deg, var(--secondary-color), #ff6b6b);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    animation: fadeInUp 1s ease 0.6s both;
+    box-shadow: 0 5px 15px rgb(255, 255, 255);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgb(175, 12, 12);
+    background: linear-gradient(45deg, #a82121, var(--secondary-color));
+}
+
+        /* === قسم الساعات === */
+        .watches-section {
+            margin: 4rem auto;
+            padding:  20px;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width:80 px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .watches-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .watch-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .watch-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        /* === سلايدر الصور === */
+        .image-slider {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            background-color: #706767;
+            width: 100%;
+        }
+
+        .slides-container {
+            display: flex;
+            transition: transform 100s ease;
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #f5f5f5;
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+        }
+
+        .slider-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background-color: var(--white);
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .slider-arrow:hover {
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .slider-arrow.prev {
+            left: 10px;
+        }
+
+        .slider-arrow.next {
+            right: 10px;
+        }
+
+        .watch-info {
+            padding: 20px;
+        }
+
+        .watch-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .watch-info p {
+            margin-bottom: 15px;
+            color: #000000;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .order-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .order-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* === نافذة الطلب === */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+
+            overflow-y: auto;
+            padding: 20px;
+            padding: 30px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1.0px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .submit-order {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            width: 100%;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .submit-order:hover {
+            background-color: #c0392b;
+        }
+
+        /* === قسم التواصل === */
+        .contact-section {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 4rem 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        /* === التقييمات === */
+        .reviews-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 20px;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .review-stars {
+            color: #ffc107;
+        }
+
+        .add-review {
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        /* === الفوتر === */
+        footer {
+            background-color: #1a2530;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 20px;
+        }
+
+        /* === الأنيميشن === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        /* === ريسبونسيف === */
+        @media (max-width: 768px) {
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .quick-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        /* تحسينات للهاتف */
+@media (max-width: 768px) {
+    .modal-content {
+        padding: 15px;
+        max-height: 85vh;
+    }
+    
+    .form-group {
+        margin-bottom: 8px;
+    }
+    
+    .form-control {
+        padding: 8px;
+        font-size: 14px;
+    }
+    
+    .submit-order {
+        padding: 10px;
+        font-size: 14px;
+    }
+    .image-slider {
+        height: 160px;
+    }
+    .watch-image-modal{
+        max-width: 150px  !important;
+        margin: 0 auto 12px !important;
+    }
+    .image-slider {
+        height: 160px;
+    }
+}
+@media (max-width: 768px) {
+    .watches-section {
+        padding: 0 10px; /* حواف صغيرة للتلفون فقط */
+    }
+    
+    .image-slider {
+        height: 250px; /* ارتفاع أقل للتلفون */
+    }
+    
+    .watches-container {
+        grid-template-columns: 1fr; /* عمود واحد للتلفون */
+        gap: 20px;
+    }
+}
+
+/* أنيميشن للصور في السلايدر */
+.slide {
+    min-width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f5f5f5;
+    transition: transform 0.5s ease, opacity 0.5s ease; /* إضافة transition */
+}
+
+/* أنيميشن عند تغيير الصورة */
+.slides-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* تحسين الـ transition */
+    height: 100%;
+}
+
+/* تأثير عند hover على السلايدر */
+.image-slider:hover .slide {
+    transform: scale(1.02);
+}
+
+/* أنيميشن للأسهم */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    opacity: 0.7;
+}
+
+.slider-arrow:hover {
+    background-color: rgba(0,0,0,0.8);
+    transform: translateY(-50%) scale(1.1);
+    opacity: 1;
+}
+
+/* أنيميشن للنقاط */
+.slider-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: rgba(5, 2, 177, 0.993);
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+    background-color: var(--white);
+    transform: scale(1.2);
+}
+
+.slider-dot:hover {
+    transform: scale(1.3);
+    background-color: var(--white);
+}@media (max-width: 768px) {
+    .hero {
+        height: 35vh;
+        padding: 0 15px;
+        background-attachment: scroll;
+    }
+    
+    .hero-content h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    .hero-content p {
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .cta-button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+.watch-card {
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.4s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.watch-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(188, 213, 218, 0.4), transparent);
+    transition: left 0.6s ease;
+}
+
+.watch-card:hover::before {
+    left: 100%;
+}
+
+.watch-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.15),
+        0 5px 15px rgba(231, 76, 60, 0.1);
+}
+
+.watch-card:hover .image-slider {
+    transform: scale(1.08);
+    transition: transform 0.5s ease;
+}
+.watch-card {
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.watch-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    transition: all 0.4s ease;
+    transform: translateX(-50%);
+}
+
+.watch-card:hover::after {
+    width: 100%;
+}
+
+.watch-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+.watch-card {
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.watch-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        rgba(44, 62, 80, 0.95) 0%, 
+        rgba(25, 42, 86, 0.9) 50%, 
+        rgba(44, 62, 80, 0.95) 100%);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 42, 166, 0.3) 0%, transparent 50%);
+    animation: modalBackground 8s ease infinite;
+}
+
+@keyframes modalBackground {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+}
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        var(--secondary-color), 
+        var(--accent-color), 
+        var(--secondary-color));
+    border-radius: 20px 20px 0 0;
+}
+
+.modal h2 {
+    margin: 0;
+    padding: 30px 30px 20px;
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), #2a3b4f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.watch-image-modal {
+    width: 180px;
+    height: 180px;
+    display: block;
+    margin: 0 auto 20px;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 3px solid transparent;
+    background: linear-gradient(45deg, #ffffff, #f8f9fa) padding-box,
+                linear-gradient(45deg, var(--secondary-color), var(--accent-color)) border-box;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.watch-image-modal:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 12px 35px rgba(231, 76, 60, 0.2);
+}
+.form-group {
+    margin-bottom: 20px;
+    padding: 0 30px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #ffffff, #fafbfc);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.05),
+        0 0 0 3px rgba(52, 152, 219, 0.1);
+    transform: translateY(-2px);
+}
+.form-group div {
+    margin: 10px 0;
+    padding: 12px 16px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.form-group div:hover {
+    background: linear-gradient(135deg, #f0f0f0, #f8f9fa);
+    transform: translateX(5px);
+}
+
+.form-group div input[type="radio"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+}
+
+.form-group div input[type="radio"]:checked + label {
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+.submit-order {
+    background: linear-gradient(135deg, 
+        var(--secondary-color), 
+        #ff6b6b, 
+        var(--secondary-color));
+    background-size: 200% 200%;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    width: calc(100% - 60px);
+    margin: 20px 30px 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.submit-order::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.submit-order:hover::before {
+    left: 100%;
+}
+
+.submit-order:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(231, 76, 60, 0.4);
+}
+.close-modal {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--primary-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.close-modal:hover {
+    background: linear-gradient(135deg, #ff6b6b, var(--secondary-color));
+    color: white;
+    transform: rotate(90deg) scale(1.1);
+}
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        max-height: 90vh;
+        border-radius: 15px;
+    }
+    
+    .modal h2 {
+        padding: 25px 20px 15px;
+        font-size: 1.5rem;
+    }
+    
+    .form-group {
+        padding: 0 20px;
+    }
+    
+    .submit-order {
+        margin: 15px 20px 25px;
+        width: calc(100% - 40px);
+    }
+}
+.modal-content {
+    /* الكود السابق... */
+    
+    /* شريط تمرير زجاجي */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.6) rgba(255, 255, 255, 0.1);
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin: 10px 0;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 768px) {
+    .modal-content {
+        /* شريط أرق للتلفون */
+        scrollbar-width: none;
+    }
+    
+    .modal-content::-webkit-scrollbar {
+        width: 4px;
+    }
+    
+    .modal-content::-webkit-scrollbar-thumb {
+        background: rgba(52, 152, 219, 0.6);
+    }
+}
+/* تصميم عصري لـ select المحافظات */
+.form-group select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 15px center;
+    background-size: 16px;
+    padding: 14px 45px 14px 20px;
+    border: 2px solid #22486e;
+    border-radius: 12px;
+    background-color: rgb(255, 253, 253);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 0 2px 8px rgb(122, 133, 65);
+}
+
+/* تأثير hover */
+.form-group select.form-control:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.1);
+    transform: translateY(-1px);
+}
+
+/* تأثير focus */
+.form-group select.form-control:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(107, 53, 233, 0.774), 0 4px 20px rgba(231, 76, 60, 0.15);
+    background-color: #fff5f5;
+}
+
+/* تصميم الـ options */
+.form-group select.form-control option {
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    background: rgb(255, 255, 255);
+    color: var(--primary-color);
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.form-group select.form-control option:hover {
+    background: linear-gradient(135deg, var(--secondary-color), #311da0);
+    color: white;
+}
+
+.form-group select.form-control option:checked {
+    background: linear-gradient(135deg, var(--secondary-color), #6b86ff);
+    color: white;
+    font-weight: 600;
+}
+
+/* تصميم الـ label */
+.form-group label[for="governorate"] {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    display: block;
+    font-size: 1rem;
+    position: relative;
+}
+
+.form-group label[for="governorate"]::after {
+    content: '🗺';
+    margin-right: 8px;
+    font-size: 1.1rem;
+}
+.footer-link {
+    /* تغيير لون الخط إلى الأبيض (يمكنك اختيار أي لون آخر) */
+    color: #0f940f; 
+    
+    /* إزالة الخط الذي يظهر أسفل الرابط بشكل افتراضي */
+    text-decoration: none;
+}
+
+/* لتغيير لون الرابط عند مرور مؤشر الماوس فوقه (اختياري) */
+.footer-link:hover {
+    color: #3b6794; /* لون رمادي فاتح عند المرور */
+    text-decoration: underline; /* لإظهار خط أسفل الرابط عند المرور */
+}
+/* إخفاء كامل للأسهم والنقاط */
+.slider-arrow,
+.slider-nav {
+    display: none !important;
+}
+
+/* تحسين مظهر السلايدر بعد الإخفاء */
+.image-slider {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    background-color: #f5f5f5;
+    border-radius: 10px 10px 0 0;
+}
+
+/* إذا كنت تريد الصور ثابتة بدون سلايدر */
+.slides-container {
+    display: flex;
+    transition: none !important; /* إزالة الانتقال */
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f5f5f5;
+}
+</style>
+
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">ZE<span>Watches</span></a>
+            <div class="quick-links">
+                <a href="#watches">الساعات</a>
+                <a href="#reviews">التقييمات</a>
+                <a href="#contact">التواصل</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ZEWatches - ساعات فاخرة</h1>
+            <p>جودة عالية، تصميم أنيق، أسعار منافسة</p>
+            <a href="#watches" class="cta-button">تصفح المجموعة</a>
+        </div>
+    </section>
+
+    <!-- قسم الساعات -->
+    <section id="watches" class="watches-section">
+        <h2 class="section-title">مجموعة الساعات</h2>
+        <div class="watches-container">
+            <!-- الساعة الأولى -->
+            <div class="watch-card fade-in">
+                <div class="image-slider">
+                    <div class="slides-container">
+                        <!-- سيتم إضافة الصور ديناميكياً -->
+                    </div>
+                    <button class="slider-arrow prev"><i class="fas fa-chevron-right"></i></button>
+                    <button class="slider-arrow next"><i class="fas fa-chevron-left"></i></button>
+                    <div class="slider-nav">
+                        <!-- سيتم إضافة النقاط ديناميكياً -->
+                    </div>
+                </div>
+                <div class="watch-info">
+                    <h3>TESSOT PRX</h3>
+                    <p>هاي كوالتي صلب بالكامل ضد الصداء</p>
+                    <div class="price">365 جنيه</div>
+                    <button class="order-btn" data-watch="TESSOT PRX" data-price="365">اطلب الآن</button>
+                </div>
+            </div>
+
+            <!-- الساعة الثانية -->
+            <div class="watch-card fade-in">
+                <div class="image-slider">
+                    <div class="slides-container">
+                        <!-- سيتم إضافة الصور ديناميكياً -->
+                    </div>
+                    <button class="slider-arrow prev"><i class="fas fa-chevron-right"></i></button>
+                    <button class="slider-arrow next"><i class="fas fa-chevron-left"></i></button>
+                    <div class="slider-nav">
+                        <!-- سيتم إضافة النقاط ديناميكياً -->
+                    </div>
+                </div>
+                <div class="watch-info">
+                    <h3>PATEK PHILIPPL</h3>
+                    <p>هاي كوالتي صلب بالكامل ضد الصداء</p>
+                    <div class="price">345 جنيه</div>
+                    <button class="order-btn" data-watch="PATEK PHILIPPL" data-price="345">اطلب الآن</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التقييمات -->
+    <section id="reviews" class="reviews-section">
+        <h2 class="section-title">تقييمات العملاء</h2>
+        <div class="reviews-container">
+            <!-- سيتم إضافة التقييمات ديناميكياً -->
+        </div>
+        
+        <div class="add-review">
+            <h3>أضف تقييمك</h3>
+            <form id="review-form">
+                <div class="form-group">
+                    <label for="reviewer-name">اسمك</label>
+                    <input type="text" id="reviewer-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>تقييمك</label>
+                    <div class="rating-stars">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="review-text">تعليقك</label>
+                    <textarea id="review-text" class="form-control" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-order">إضافة التقييم</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section id="contact" class="contact-section">
+        <h2 class="section-title">تواصل معنا</h2>
+        <p>تابعنا على وسائل التواصل الاجتماعي</p>
+        <div class="social-links">
+            <a href="https://wa.me/+201065703288" class="social-link" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.tiktok.com/@zewatches?_r=1&_t=ZS-91mHXi0Ryyq" class="social-link" target="_blank">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://www.instagram.com/ze.watches?igsh=d2U4bXBiYmU3aTcx" class="social-link" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/share/1BeDQpgkek/" class="social-link" target="_blank">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; ZEWatches 2023</p>
+        <p>تم تطوير الموقع من خلال &copy;: Abdullah Mustafa Saber </p>
+        <p>
+<p>
+    للتواصل  واتساب مع المطور 🌟: 
+    <a href="https://wa.me/+201063006506" target="_blank" class="footer-link">تواصل معنا</a>
+</p>
+    </footer>
+
+    <!-- نافذة الطلب -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>طلب ساعة</h2>
+            <form id="order-form">
+                <!-- الصورة في المودال -->
+                <img class="watch-image-modal" src="" alt="Watch Image" style="max-width: 180px; width: 100%; display: block; margin: 0 auto 15px; border-radius: 10px;">
+                
+                <input type="hidden" id="selected-watch">
+                <input type="hidden" id="selected-price">
+                
+                <div class="form-group">
+                    <label for="customer-name">الاسم بالكامل</label>
+                    <input type="text" id="customer-name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-address">العنوان</label>
+                    <input type="text" id="customer-address" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-phone">رقم التليفون</label>
+                    <input type="tel" id="customer-phone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">الكمية</label>
+                    <input type="number" id="quantity" class="form-control" min="1" value="1" required>
+                </div>
+  
+                <div class="form-group">
+                    <label for="governorate">المحافظة</label>
+                    <select id="governorate" class="form-control" required>
+                        <option value="">اختر المحافظة</option>
+                        <option value="القاهرة">القاهرة</option>
+                        <option value="الجيزة">الجيزة</option>
+                        <option value="الإسكندرية">الإسكندرية</option>
+                        <option value="الدقهلية">الدقهلية</option>
+                        <option value="البحر الأحمر">البحر الأحمر</option>
+                        <option value="كفر الشيخ">كفر الشيخ</option>
+                        <option value="المنوفية">المنوفية</option>
+                        <option value="الشرقية">الشرقية</option>
+                        <option value="الغربية">الغربية</option>
+                        <option value="السويس">السويس</option>
+                        <option value="بورسعيد">بورسعيد</option>
+                        <option value="دمياط">دمياط</option>
+                        <option value="الفيوم">الفيوم</option>
+                        <option value="بني سويف">بني سويف</option>
+                        <option value="المنيا">المنيا</option>
+                        <option value="أسيوط">أسيوط</option>
+                        <option value="سوهاج">سوهاج</option>
+                        <option value="قنا">قنا</option>
+                        <!-- يمكن إضافة باقي المحافظات -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>طريقة الدفع</label>
+                    <div>
+                        <input type="radio" id="cash-on-delivery" name="payment" value="الدفع عند الاستلام" checked>
+                        <label for="cash-on-delivery">الدفع عند الاستلام</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="electronic-wallet" name="payment" value="محفظة إلكترونية">
+                        <label for="electronic-wallet">محفظة إلكترونية</label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-order">إرسال الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الساعات والصور - تأكد من المسارات الصحيحة
+        const watches = [
+            {
+                name: "TESSOT PRX",
+                price: 365,
+                description: "هاي كوالتي صلب بالكامل ضد الصداء",
+                images: [
+                    "images/watches/tessot-prx/1.jpg",
+                    "images/watches/tessot-prx/2.jpg", 
+                    "images/watches/tessot-prx/3.jpg"
+                ],
+                currentImageIndex: 0
+            },
+            {
+                name: "PATEK PHILIPPL", 
+                price: 345,
+                description: "هاي كوالتي صلب بالكامل ضد الصداء",
+                images: [
+                    "images/watches/patek-philippl/1.jpg",
+                    "images/watches/patek-philippl/2.jpg"
+                ],
+                currentImageIndex: 0
+            }
+        ];
+
+        // متغيرات لدورة الصور في المودال
+        let currentModalWatch = null;
+        let modalImageInterval = null;
+
+        // دورة الصور التلقائية للمودال
+        function startModalImageRotation(watch) {
+            // إيقاف أي دورة سابقة
+            if (modalImageInterval) {
+                clearInterval(modalImageInterval);
+            }
+            
+            currentModalWatch = watch;
+            
+            // تشغيل الدورة الجديدة كل 3 ثواني
+            modalImageInterval = setInterval(() => {
+                if (currentModalWatch && currentModalWatch.images.length > 1) {
+                    currentModalWatch.currentImageIndex = (currentModalWatch.currentImageIndex + 1) % currentModalWatch.images.length;
+                    
+                    const modalImage = document.querySelector('.watch-image-modal');
+                    if (modalImage) {
+                        modalImage.src = currentModalWatch.images[currentModalWatch.currentImageIndex];
+                    }
+                }
+            }, 3000);
+        }
+
+        // إيقاف دورة الصور عند إغلاق المودال
+        function stopModalImageRotation() {
+            if (modalImageInterval) {
+                clearInterval(modalImageInterval);
+                modalImageInterval = null;
+            }
+            currentModalWatch = null;
+        }
+
+        // تهيئة السلايدر لكل ساعة
+        function initSliders() {
+            const watchCards = document.querySelectorAll('.watch-card');
+            
+            watchCards.forEach((card, index) => {
+                const watch = watches[index];
+                const slidesContainer = card.querySelector('.slides-container');
+                const sliderNav = card.querySelector('.slider-nav');
+                
+                // تنظيف المحتوى القديم
+                slidesContainer.innerHTML = '';
+                sliderNav.innerHTML = '';
+                
+                // إضافة الصور
+                watch.images.forEach((img, imgIndex) => {
+                    const slide = document.createElement('div');
+                    slide.className = 'slide';
+                    slide.style.backgroundImage = `url('${img}')`;
+                    slidesContainer.appendChild(slide);
+                    
+                    // إضافة نقاط التنقل
+                    const dot = document.createElement('span');
+                    dot.className = `slider-dot ${imgIndex === 0 ? 'active' : ''}`;
+                    dot.dataset.index = imgIndex;
+                    sliderNav.appendChild(dot);
+                });
+                
+                // إضافة أحداث للسهمين
+                const prevBtn = card.querySelector('.slider-arrow.prev');
+                const nextBtn = card.querySelector('.slider-arrow.next');
+                const dots = card.querySelectorAll('.slider-dot');
+                let currentSlide = 0;
+                
+                function showSlide(index) {
+                    if (index < 0) index = watch.images.length - 1;
+                    if (index >= watch.images.length) index = 0;
+                    
+                    slidesContainer.style.transform = `translateX(-${index * 100}%)`;
+                    
+                    // تحديث النقاط النشطة
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    dots[index].classList.add('active');
+                    
+                    currentSlide = index;
+                }
+                
+                // التأكد من ظهور الصورة الأولى
+                showSlide(0);
+                
+                prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+                nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+                
+                // أحداث النقاط
+                dots.forEach((dot, i) => {
+                    dot.addEventListener('click', () => showSlide(i));
+                });
+                
+                // التمرير التلقائي-تم التعليق
+                //setInterval(() => showSlide(currentSlide + 1), 5000);
+            });
+        }
+
+        // بيانات التقييمات الافتراضية
+        let reviews = [
+            { name: "أحمد محمد", rating: 5, text: "ساعة رائعة وجودة ممتازة، شكراً ZEWatches", date: "2023-10-15" },
+            { name: "مريم خالد", rating: 4, text: "التوصيل سريع والساعة جميلة، أنصح بالتعامل معهم", date: "2023-10-10" },
+            { name: "يوسف أحمد", rating: 5, text: "أفضل ساعة اشتريتها، الأسعار مناسبة والجودة عالية", date: "2023-10-05" }
+        ];
+
+        // عرض التقييمات
+        function displayReviews() {
+            const reviewsContainer = document.querySelector('.reviews-container');
+            reviewsContainer.innerHTML = '';
+            
+            reviews.forEach(review => {
+                const reviewCard = document.createElement('div');
+                reviewCard.className = 'review-card fade-in';
+                
+                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                
+                reviewCard.innerHTML = `
+                    <div class="review-header">
+                        <div class="reviewer-name">${review.name}</div>
+                        <div class="review-stars">${stars}</div>
+                    </div>
+                    <p>${review.text}</p>
+                    <small>${review.date}</small>
+                `;
+                
+                reviewsContainer.appendChild(reviewCard);
+            });
+        }
+
+        // إدارة نافذة الطلب
+        function initOrderModal() {
+            const orderBtns = document.querySelectorAll('.order-btn');
+            const modal = document.getElementById('orderModal');
+            const closeModal = document.querySelector('.close-modal');
+            const orderForm = document.getElementById('order-form');
+            const selectedWatch = document.getElementById('selected-watch');
+            const selectedPrice = document.getElementById('selected-price');
+            const modalImage = document.querySelector('.watch-image-modal');
+            
+            orderBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const watchName = btn.dataset.watch;
+                    const watchPrice = btn.dataset.price;
+                    
+                    selectedWatch.value = watchName;
+                    selectedPrice.value = watchPrice;
+                    
+                    // البحث عن الساعة المختارة وعرض صورتها الأولى
+                    const selectedWatchData = watches.find(w => w.name === watchName);
+                    if (selectedWatchData && selectedWatchData.images.length > 0) {
+                        // إعادة تعيين الفهرس للصورة الأولى
+                        selectedWatchData.currentImageIndex = 0;
+                        modalImage.src = selectedWatchData.images[0];
+                        
+                        // بدء دورة الصور لهذه الساعة
+                        startModalImageRotation(selectedWatchData);
+                    }
+                    
+                    modal.style.display = 'flex';
+                });
+            });
+            
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+                stopModalImageRotation();
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    stopModalImageRotation();
+                }
+            });
+            
+            // إرسال الطلب
+            orderForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const formData = {
+                    watch: selectedWatch.value,
+                    price: selectedPrice.value,
+                    name: document.getElementById('customer-name').value,
+                    address: document.getElementById('customer-address').value,
+                    phone: document.getElementById('customer-phone').value,
+                    quantity: document.getElementById('quantity').value,
+                    governorate: document.getElementById('governorate').value,
+                    payment: document.querySelector('input[name="payment"]:checked').value
+                };
+                
+                // إنشاء رسالة الواتساب
+                const message = `طلب جديد من ZEWatches%0A%0A-
+الاسم: ${formData.name}%0A-
+العنوان: ${formData.address}%0A-
+التليفون: ${formData.phone}%0A-
+المحافظة: ${formData.governorate}%0A%0A-
+المنتج: ${formData.watch}%0A-
+السعر: ${formData.price} جنيه%0A-
+الكمية: ${formData.quantity}%0A-
+الإجمالي: ${formData.quantity * formData.price} جنيه%0A-
+طريقة الدفع: ${formData.payment}`;
+                
+                // فتح الواتساب
+                window.open(`https://wa.me/+201065703288?text=${message}`, '_blank');
+                
+                // إغلاق النافذة
+                modal.style.display = 'none';
+                stopModalImageRotation();
+                orderForm.reset();
+                
+                alert('تم إرسال طلبك بنجاح! سيتم التواصل معك قريباً.');
+            });
+        }
+
+        // إدارة التقييمات
+        function initReviewSystem() {
+            const reviewForm = document.getElementById('review-form');
+            const stars = document.querySelectorAll('.rating-stars .fa-star');
+            let selectedRating = 0;
+            
+            // أحداث النجوم
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    selectedRating = parseInt(star.dataset.rating);
+                    
+                    stars.forEach((s, i) => {
+                        if (i < selectedRating) {
+                            s.classList.remove('far');
+                            s.classList.add('fas');
+                        } else {
+                            s.classList.remove('fas');
+                            s.classList.add('far');
+                        }
+                    });
+                });
+            });
+            
+            // إرسال التقييم
+            reviewForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                if (selectedRating === 0) {
+                    alert('يرجى اختيار تقييم');
+                    return;
+                }
+                
+                const name = document.getElementById('reviewer-name').value;
+                const text = document.getElementById('review-text').value;
+                const date = new Date().toISOString().split('T')[0];
+                
+                const newReview = {
+                    name: name,
+                    rating: selectedRating,
+                    text: text,
+                    date: date
+                };
+                
+                reviews.unshift(newReview);
+                displayReviews();
+                reviewForm.reset();
+                
+                // إعادة تعيين النجوم
+                stars.forEach(star => {
+                    star.classList.remove('fas');
+                    star.classList.add('far');
+                });
+                selectedRating = 0;
+                
+                alert('شكراً لتقييمك!');
+            });
+        }
+
+        // تهيئة الموقع عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            initSliders();
+            displayReviews();
+            initOrderModal();
+            initReviewSystem();
+            
+            // إضافة تأثير الظهور التدريجي للعناصر
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.watch-card, .review-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+        // نظام اختيار المحافظة
+function initGovernorateSystem() {
+    const selectedDisplay = document.getElementById('selected-governorate-display');
+    const optionsContainer = document.getElementById('governorate-options');
+    const hiddenInput = document.getElementById('governorate');
+    const searchInput = document.getElementById('governorate-search');
+    const options = document.querySelectorAll('.governorate-option');
+
+    // فتح/إغلاق القائمة
+    selectedDisplay.addEventListener('click', function() {
+        optionsContainer.classList.toggle('show');
+        this.classList.toggle('active');
+        
+        if (optionsContainer.classList.contains('show')) {
+            searchInput.focus();
+        }
+    });
+
+    // اختيار محافظة
+    options.forEach(option => {
+        option.addEventListener('click', function() {
+            const value = this.dataset.value;
+            const text = this.textContent;
+            
+            // تحديث العرض
+            selectedDisplay.querySelector('.placeholder').textContent = text;
+            selectedDisplay.classList.add('selected');
+            
+            // تحديث الحقل المخفي
+            hiddenInput.value = value;
+            
+            // إضافة التحديد البصري
+            options.forEach(opt => opt.classList.remove('selected'));
+            this.classList.add('selected');
+            
+            // إغلاق القائمة
+            optionsContainer.classList.remove('show');
+            selectedDisplay.classList.remove('active');
+            
+            // تأثير عند الاختيار
+            selectedDisplay.style.animation = 'selectBounce 0.4s ease';
+            setTimeout(() => {
+                selectedDisplay.style.animation = '';
+            }, 400);
+        });
+    });
+
+    // البحث في المحافظات
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        options.forEach(option => {
+            const text = option.textContent.toLowerCase();
+            if (text.includes(searchTerm)) {
+                option.style.display = 'flex';
+            } else {
+                option.style.display = 'none';
+            }
+        });
+    });
+
+    // إغلاق القائمة عند النقر خارجها
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.governorate-selector')) {
+            optionsContainer.classList.remove('show');
+            selectedDisplay.classList.remove('active');
+        }
+    });
+}
+
+// أضف هذا الأنيميشن في الـ CSS
+const governorateStyle = document.createElement('style');
+governorateStyle.textContent = `
+    @keyframes selectBounce {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+        100% { transform: scale(1); }
+    }
+    
+    .selected-governorate.selected {
+        border-color: var(--secondary-color);
+        background: linear-gradient(135deg, #fff5f5, #ffffff);
+    }
+`;
+document.head.appendChild(governorateStyle);
+    </script>
+</body>
+</html>
